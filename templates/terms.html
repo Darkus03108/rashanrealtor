@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="legal-hero">
+    <div class="container legal-hero-inner">
+        <a href="/" class="back-link">&larr; Back to Home</a>
+        <span class="eyebrow">Legal Documentation</span>
+        <h1 class="legal-title">Terms &amp; Conditions</h1>
+        <p class="legal-meta">
+            Effective Date: {{ company.effective_date }} &middot; Applies to {{ company.name }}
+        </p>
+    </div>
+</section>
+
+<section class="section legal-section">
+    <div class="container legal-layout">
+        <aside class="legal-sidebar" aria-label="Terms and Conditions Sections">
+            <div class="legal-toc">
+                <h2>Contents</h2>
+                <ol>
+                    <li><a href="#acceptance">1. Acceptance of Terms</a></li>
+                    <li><a href="#scope-of-services">2. Scope of Services</a></li>
+                    <li><a href="#mandates-fees">3. Fee &amp; Contract Mandates</a></li>
+                    <li><a href="#information-disclaimer">4. Property Information Disclaimer</a></li>
+                    <li><a href="#client-obligations">5. User &amp; Client Obligations</a></li>
+                    <li><a href="#intellectual-property">6. Intellectual Property</a></li>
+                    <li><a href="#limitation-liability">7. Limitation of Liability</a></li>
+                    <li><a href="#governing-law">8. Governing Law &amp; Updates</a></li>
+                    <li><a href="#contact-terms">9. Contact Information</a></li>
+                </ol>
+            </div>
+        </aside>
+
+        <article class="legal-content">
+            <section id="acceptance">
+                <h2>1. Acceptance of Terms</h2>
+                <p>
+                    By accessing or using the website of {{ company.name }} ("we", "our", or "us") or
+                    submitting an inquiry for real estate services, you agree to be bound by these Terms &amp;
+                    Conditions and our <a href="/privacy-policy">Privacy Policy</a>. If you do not agree
+                    with any part of these terms, please refrain from using this website.
+                </p>
+            </section>
+
+            <section id="scope-of-services">
+                <h2>2. Scope of Services</h2>
+                <p>
+                    {{ company.name }} provides real estate brokerage, residential and commercial leasing
+                    representation, market valuation support, land transaction coordination, and ongoing
+                    property advisory services on a fee or contract basis.
+                </p>
+                <p>
+                    Content presented on this website is for general informational purposes and does not
+                    constitute a binding offer, legal advice, tax advice, or an automatic agency relationship.
+                    A formal advisory or brokerage relationship begins only upon execution of a written
+                    mandate or service agreement between the client and {{ company.name }}.
+                </p>
+            </section>
+
+            <section id="mandates-fees">
+                <h2>3. Fee &amp; Contract Mandates</h2>
+                <p>
+                    All brokerage commissions, retainer fees, milestone payments, exclusivity clauses, and
+                    contract durations are governed strictly by the specific written agreement signed for each
+                    engagement. Unless expressly agreed otherwise in writing, third-party statutory charges—such
+                    as stamp duty, registration fees, government levies, and independent legal or technical
+                    inspection fees—remain the responsibility of the respective transacting party.
+                </p>
+            </section>
+
+            <section id="information-disclaimer">
+                <h2>4. Property Information &amp; Availability Disclaimer</h2>
+                <p>
+                    While {{ company.name }} exercises care in reviewing market briefs, property descriptions,
+                    area measurements, pricing estimates, and availability updates, property details are
+                    frequently sourced from owners, developers, or public records and are subject to prior
+                    sale, lease, withdrawal, or revision without notice.
+                </p>
+                <p>
+                    Prospective buyers, tenants, and investors are advised to conduct independent physical
+                    inspections, title verification, regulatory checks, and legal due diligence prior to
+                    entering into any binding property transaction.
+                </p>
+            </section>
+
+            <section id="client-obligations">
+                <h2>5. User &amp; Client Obligations</h2>
+                <p>When using our website or contacting our advisory team, you agree that you will:</p>
+                <ul>
+                    <li>Provide accurate, truthful contact and inquiry information.</li>
+                    <li>Use the website solely for lawful personal or commercial real estate inquiries.</li>
+                    <li>Not attempt to disrupt, scrape, overload, or gain unauthorized access to the website or its backend endpoints.</li>
+                    <li>Respect the confidentiality of off-market property briefs and counterparty disclosures shared during negotiations.</li>
+                </ul>
+            </section>
+
+            <section id="intellectual-property">
+                <h2>6. Intellectual Property</h2>
+                <p>
+                    All branding, text, layouts, design elements, and original materials published on this
+                    website belong to {{ company.name }} or are used under applicable rights. You may view
+                    and print pages for personal, non-commercial evaluation of our services, but may not
+                    reproduce, redistribute, or republish website content for commercial purposes without
+                    prior written permission.
+                </p>
+            </section>
+
+            <section id="limitation-liability">
+                <h2>7. Limitation of Liability</h2>
+                <p>
+                    To the fullest extent permitted by applicable law, {{ company.name }} shall not be liable
+                    for any indirect, incidental, consequential, or special damages arising from your access
+                    to or inability to use this website, reliance on general market commentary, or delays in
+                    third-party approvals, registrations, or counterparty performance.
+                </p>
+            </section>
+
+            <section id="governing-law">
+                <h2>8. Governing Law &amp; Updates</h2>
+                <p>
+                    These Terms &amp; Conditions are governed by and construed in accordance with the laws
+                    of India. Any disputes arising in connection with this website shall be subject to the
+                    jurisdiction of competent courts in India.
+                </p>
+                <p>
+                    We may update these Terms &amp; Conditions periodically to reflect operational or legal
+                    updates. Continued use of the website after updates are posted constitutes acceptance of
+                    the revised terms.
+                </p>
+            </section>
+
+            <section id="contact-terms">
+                <h2>9. Contact Information</h2>
+                <p>
+                    For questions about these Terms &amp; Conditions or to request a formal service mandate,
+                    please reach out to {{ company.name }}:
+                </p>
+                <div class="legal-contact-card">
+                    <p><strong>{{ company.name }}</strong></p>
+                    <p>Phone: <a href="{{ company.phone_href }}">{{ company.phone }}</a></p>
+                    <p>Email: <a href="{{ company.email_href }}">{{ company.email }}</a></p>
+                </div>
+            </section>
+        </article>
+    </div>
+</section>
+{% endblock %}

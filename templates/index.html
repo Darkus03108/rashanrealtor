@@ -1,0 +1,301 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-content">
+            <div class="eyebrow">Trusted Real Estate Brokerage &amp; Advisory</div>
+            <h1 class="hero-title">
+                Thoughtful property representation, structured on <em>clarity and trust.</em>
+            </h1>
+            <p class="hero-subtitle">
+                {{ company.name }} partners with homeowners, commercial tenants, landlords, and investors
+                to execute residential acquisitions, commercial leases, asset valuations, and ongoing property
+                mandates on a transparent fee or contract basis.
+            </p>
+            <div class="hero-cta">
+                <a href="#contact" class="btn btn-primary">Request a Consultation</a>
+                <a href="#services" class="btn btn-outline">Explore Services</a>
+            </div>
+            <div class="hero-metrics">
+                <div class="metric-item">
+                    <span class="metric-value">Fee &amp; Contract</span>
+                    <span class="metric-label">Transparent mandate structures</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-value">End-to-End</span>
+                    <span class="metric-label">Sourcing, negotiation &amp; closing</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-value">Direct Access</span>
+                    <span class="metric-label">Call {{ company.phone }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-image-frame">
+                <img
+                    src="{{ url_for('static', path='images/hero-architecture.jpg') }}"
+                    alt="Contemporary residential and mixed-use architectural residence at dusk"
+                    class="hero-img"
+                >
+                <div class="hero-floating-card">
+                    <span class="card-kicker">Direct Desk</span>
+                    <p class="card-title">Speak with an advisor</p>
+                    <a href="{{ company.phone_href }}" class="card-link">{{ company.phone }}</a>
+                    <a href="{{ company.email_href }}" class="card-sublink">{{ company.email }}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="pillars-strip" aria-label="Core Strengths">
+    <div class="container pillars-grid">
+        <div class="pillar-item">
+            <span class="pillar-index">I.</span>
+            <div>
+                <h2>Residential &amp; Commercial</h2>
+                <p>Focused execution across homes, offices, retail storefronts, and land.</p>
+            </div>
+        </div>
+        <div class="pillar-item">
+            <span class="pillar-index">II.</span>
+            <div>
+                <h2>Diligence-First Approach</h2>
+                <p>Every asset is evaluated for title clarity, market value, and yield.</p>
+            </div>
+        </div>
+        <div class="pillar-item">
+            <span class="pillar-index">III.</span>
+            <div>
+                <h2>Aligned Incentives</h2>
+                <p>Clear fee and contract terms defined upfront with zero ambiguity.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="services">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-header-text">
+                <span class="eyebrow">What We Do</span>
+                <h2 class="section-title">Comprehensive Real Estate Services</h2>
+            </div>
+            <p class="section-lead">
+                Whether acquiring a residence, leasing commercial floorplates, or placing an asset under
+                professional contract management, we bring disciplined execution to every stage.
+            </p>
+        </div>
+
+        <div class="services-grid">
+            {% for service in services %}
+            <article class="service-card">
+                <div class="service-top">
+                    <span class="service-number">{{ service.number }}</span>
+                    <span class="service-badge">{{ service.category | capitalize }}</span>
+                </div>
+                <h3 class="service-title">{{ service.title }}</h3>
+                <p class="service-desc">{{ service.description }}</p>
+                <ul class="service-list">
+                    {% for item in service.deliverables %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section section-tinted" id="mandates">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-header-text">
+                <span class="eyebrow">Practice Areas</span>
+                <h2 class="section-title">Mandates We Represent</h2>
+            </div>
+            <div class="filter-tabs" role="tablist" aria-label="Filter mandates by sector">
+                <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+                <button type="button" class="filter-btn" data-filter="residential" role="tab" aria-selected="false">Residential</button>
+                <button type="button" class="filter-btn" data-filter="commercial" role="tab" aria-selected="false">Commercial</button>
+                <button type="button" class="filter-btn" data-filter="advisory" role="tab" aria-selected="false">Advisory</button>
+            </div>
+        </div>
+
+        <div class="mandates-grid">
+            {% for mandate in mandates %}
+            <article class="mandate-card" data-sector="{{ mandate.sector }}">
+                <div class="mandate-meta">
+                    <span class="mandate-tag">{{ mandate.tag }}</span>
+                    <span class="mandate-sector">{{ mandate.sector | capitalize }}</span>
+                </div>
+                <h3 class="mandate-title">{{ mandate.title }}</h3>
+                <p class="mandate-summary">{{ mandate.summary }}</p>
+                <div class="mandate-footer">
+                    <div>
+                        <span class="mandate-metric-label">{{ mandate.metric_label }}</span>
+                        <span class="mandate-metric-value">{{ mandate.metric_value }}</span>
+                    </div>
+                    <a href="#contact" class="mandate-action">Inquire &rarr;</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section" id="about">
+    <div class="container about-grid">
+        <div class="about-media">
+            <div class="about-image-wrap">
+                <img
+                    src="{{ url_for('static', path='images/advisory-interior.jpg') }}"
+                    alt="Sunlit modern architectural interior and private terrace"
+                    class="about-img"
+                >
+            </div>
+        </div>
+
+        <div class="about-content">
+            <span class="eyebrow">About {{ company.name }}</span>
+            <h2 class="section-title">Built around accountable representation.</h2>
+            <p class="about-lead">
+                Real estate decisions carry lasting financial and operational weight. {{ company.name }}
+                was established to replace opaque brokerage practices with structured advisory, clear
+                communication, and measurable accountability.
+            </p>
+            <p class="about-body">
+                Working strictly on clearly documented fee or contract engagements, we represent buyers,
+                sellers, landlords, and commercial occupiers with objective pricing guidance, careful
+                counterparty screening, and disciplined transaction management from first briefing through
+                final registration and handover.
+            </p>
+
+            <div class="about-highlights">
+                <div class="highlight-box">
+                    <h3>Clarity in Terms</h3>
+                    <p>Written engagement scopes, transparent brokerage fees, and zero hidden markups.</p>
+                </div>
+                <div class="highlight-box">
+                    <h3>Confidential Execution</h3>
+                    <p>Discreet handling of private portfolios, valuations, and off-market negotiations.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-dark" id="process">
+    <div class="container">
+        <div class="section-header section-header-dark">
+            <div class="section-header-text">
+                <span class="eyebrow eyebrow-light">How We Work</span>
+                <h2 class="section-title">A Disciplined Four-Stage Mandate</h2>
+            </div>
+            <p class="section-lead">
+                Every client engagement follows a structured workflow designed to protect your timeline,
+                capital, and contractual interests.
+            </p>
+        </div>
+
+        <div class="process-grid">
+            {% for item in process_steps %}
+            <article class="process-card">
+                <span class="process-step">{{ item.step }}</span>
+                <h3 class="process-title">{{ item.title }}</h3>
+                <p class="process-detail">{{ item.detail }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section" id="contact">
+    <div class="container contact-grid">
+        <div class="contact-info">
+            <span class="eyebrow">Get In Touch</span>
+            <h2 class="section-title">Discuss Your Property Mandate</h2>
+            <p class="contact-lead">
+                Share your requirements for buying, selling, leasing, or asset management. Our advisory
+                desk responds promptly to all inquiries.
+            </p>
+
+            <div class="contact-cards">
+                <a href="{{ company.phone_href }}" class="contact-card">
+                    <span class="contact-card-label">Phone / Direct Line</span>
+                    <span class="contact-card-value">{{ company.phone }}</span>
+                    <span class="contact-card-hint">Click to call directly</span>
+                </a>
+
+                <a href="{{ company.email_href }}" class="contact-card">
+                    <span class="contact-card-label">Official Email</span>
+                    <span class="contact-card-value">{{ company.email }}</span>
+                    <span class="contact-card-hint">Send project briefs or documents</span>
+                </a>
+            </div>
+
+            <div class="contact-legal-note">
+                By submitting an inquiry, you acknowledge our
+                <a href="/privacy-policy">Privacy Policy</a> and
+                <a href="/terms-and-conditions">Terms &amp; Conditions</a>.
+            </div>
+        </div>
+
+        <div class="contact-form-wrap">
+            <form id="inquiry-form" class="inquiry-form" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your full name" required minlength="2">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="e.g. 8910455998" required minlength="7">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="service_interest">Service Interest</label>
+                        <select id="service_interest" name="service_interest">
+                            <option value="Residential Brokerage & Acquisitions">Residential Brokerage &amp; Acquisitions</option>
+                            <option value="Commercial & Retail Leasing">Commercial &amp; Retail Leasing</option>
+                            <option value="Property Valuation & Market Appraisal">Property Valuation &amp; Appraisal</option>
+                            <option value="Contract-Based Asset Management">Contract-Based Asset Management</option>
+                            <option value="Land & Development Mandates">Land &amp; Development Mandates</option>
+                            <option value="General Real Estate Inquiry">General Real Estate Inquiry</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Requirement Details</label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="4"
+                        placeholder="Tell us about the property type, preferred location, timeline, or mandate..."
+                        required
+                        minlength="5"
+                    ></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
+                        Submit Consultation Request
+                    </button>
+                </div>
+
+                <div id="form-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

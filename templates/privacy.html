@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="legal-hero">
+    <div class="container legal-hero-inner">
+        <a href="/" class="back-link">&larr; Back to Home</a>
+        <span class="eyebrow">Legal Documentation</span>
+        <h1 class="legal-title">Privacy Policy</h1>
+        <p class="legal-meta">
+            Effective Date: {{ company.effective_date }} &middot; Applies to {{ company.name }}
+        </p>
+    </div>
+</section>
+
+<section class="section legal-section">
+    <div class="container legal-layout">
+        <aside class="legal-sidebar" aria-label="Privacy Policy Sections">
+            <div class="legal-toc">
+                <h2>Contents</h2>
+                <ol>
+                    <li><a href="#overview">1. Overview</a></li>
+                    <li><a href="#information-collected">2. Information We Collect</a></li>
+                    <li><a href="#use-of-information">3. How We Use Information</a></li>
+                    <li><a href="#sharing-disclosure">4. Information Sharing</a></li>
+                    <li><a href="#cookies-analytics">5. Cookies &amp; Technical Logs</a></li>
+                    <li><a href="#data-retention">6. Data Retention &amp; Security</a></li>
+                    <li><a href="#your-rights">7. Your Rights &amp; Choices</a></li>
+                    <li><a href="#contact-privacy">8. Contact Us</a></li>
+                </ol>
+            </div>
+        </aside>
+
+        <article class="legal-content">
+            <section id="overview">
+                <h2>1. Overview</h2>
+                <p>
+                    {{ company.name }} ("we", "our", or "us") is committed to respecting and protecting the
+                    privacy of visitors, prospective clients, property owners, tenants, and business partners
+                    who interact with our website or engage our real estate brokerage and advisory services.
+                </p>
+                <p>
+                    This Privacy Policy explains what information we collect, how we use and safeguard it,
+                    and the choices available to you when you contact us or browse our website.
+                </p>
+            </section>
+
+            <section id="information-collected">
+                <h2>2. Information We Collect</h2>
+                <p>We may collect personal and property-related information that you voluntarily provide to us, including:</p>
+                <ul>
+                    <li><strong>Contact Details:</strong> Full name, phone number, and email address submitted via our consultation form, phone calls, or email correspondence.</li>
+                    <li><strong>Requirement &amp; Mandate Information:</strong> Property preferences, residential or commercial requirements, budget ranges, location interests, and asset details shared for brokerage, leasing, valuation, or asset management discussions.</li>
+                    <li><strong>Technical &amp; Usage Information:</strong> Standard server logs such as IP address, browser type, referring page, and request timestamps generated automatically when accessing our web server.</li>
+                </ul>
+            </section>
+
+            <section id="use-of-information">
+                <h2>3. How We Use Information</h2>
+                <p>We use collected information strictly for legitimate business and client-service purposes:</p>
+                <ul>
+                    <li>Responding to consultation requests, property inquiries, and mandate proposals.</li>
+                    <li>Providing real estate brokerage, commercial leasing, property appraisal, and contract-based management services.</li>
+                    <li>Preparing engagement letters, term sheets, or transaction documentation requested by you.</li>
+                    <li>Maintaining website security, troubleshooting technical issues, and complying with applicable legal or regulatory obligations.</li>
+                </ul>
+                <p>We do not sell, rent, or trade your personal contact information to third-party marketing brokers.</p>
+            </section>
+
+            <section id="sharing-disclosure">
+                <h2>4. Information Sharing &amp; Disclosure</h2>
+                <p>
+                    We treat client mandates and personal contact details confidentially. Information may be
+                    shared only on a strict need-to-know basis:
+                </p>
+                <ul>
+                    <li><strong>Transaction Counterparties &amp; Advisors:</strong> With your consent or instruction, relevant requirement details may be shared with landlords, sellers, buyers, legal counsel, or valuation professionals to advance a transaction.</li>
+                    <li><strong>Service Infrastructure:</strong> With trusted hosting, email, or IT service providers operating under confidentiality obligations solely to support our communication and web infrastructure.</li>
+                    <li><strong>Legal Compliance:</strong> Where required to comply with applicable law, court orders, or lawful requests by public authorities.</li>
+                </ul>
+            </section>
+
+            <section id="cookies-analytics">
+                <h2>5. Cookies &amp; Technical Logs</h2>
+                <p>
+                    Our website is designed to remain lightweight and privacy-respecting. Essential server logs
+                    may record basic connection metadata to ensure uptime, prevent abuse, and maintain secure
+                    delivery. You may configure your browser to block or clear cookies at any time.
+                </p>
+            </section>
+
+            <section id="data-retention">
+                <h2>6. Data Retention &amp; Security</h2>
+                <p>
+                    We retain personal information only for as long as necessary to fulfill the purpose for
+                    which it was collected, maintain active client mandates, or satisfy statutory recordkeeping
+                    requirements. We implement reasonable administrative and technical safeguards to protect
+                    information against unauthorized access, alteration, or disclosure.
+                </p>
+            </section>
+
+            <section id="your-rights">
+                <h2>7. Your Rights &amp; Choices</h2>
+                <p>Subject to applicable law, you may request to:</p>
+                <ul>
+                    <li>Access or receive a copy of the personal contact details you have shared with us.</li>
+                    <li>Correct or update inaccurate or outdated contact information.</li>
+                    <li>Request deletion of your inquiry records where no ongoing legal or contractual retention obligation applies.</li>
+                    <li>Opt out of follow-up communications at any time.</li>
+                </ul>
+            </section>
+
+            <section id="contact-privacy">
+                <h2>8. Contact Us</h2>
+                <p>
+                    If you have questions regarding this Privacy Policy or wish to exercise your privacy rights,
+                    please contact {{ company.name }} directly:
+                </p>
+                <div class="legal-contact-card">
+                    <p><strong>{{ company.name }}</strong></p>
+                    <p>Phone: <a href="{{ company.phone_href }}">{{ company.phone }}</a></p>
+                    <p>Email: <a href="{{ company.email_href }}">{{ company.email }}</a></p>
+                </div>
+            </section>
+        </article>
+    </div>
+</section>
+{% endblock %}
